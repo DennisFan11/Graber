@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://drtpdty0q0yxx" path="res://GameLoop/TerrainManager/Terrains/DarkRock/terrain_dark_rock.tscn" id="1_dark"]
 [ext_resource type="PackedScene" uid="uid://dx1m56xp06hwg" path="res://GameLoop/TerrainManager/Terrains/Rock/TerrainRock.tscn" id="2_rock"]
 [ext_resource type="PackedScene" path="res://GameLoop/Checkpoint/Campfire/Campfire.tscn" id="3_campfire"]
+[ext_resource type="PackedScene" path="res://GameLoop/Chapter/ChapterExit.tscn" id="4_exit"]
 
 [node name="C1_04_Exit" type="Node2D"]
 
@@ -23,3 +24,7 @@ text = "第 1 章 完　→ 第 2 章 晶石洞"
 
 [node name="Campfire" parent="." instance=ExtResource("3_campfire")]
 position = Vector2(200, 0)
+
+[node name="ToChapter2Exit" parent="." instance=ExtResource("4_exit")]
+position = Vector2(820, 0)
+"下一章" = "res://Scene/Chapters/Chapter2/Chapter2.tscn"

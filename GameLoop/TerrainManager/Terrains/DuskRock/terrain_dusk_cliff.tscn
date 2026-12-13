@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://drtpdty0q0yxx" path="res://GameLoop/TerrainManager/Terrains/DarkRock/terrain_dark_rock.tscn" id="1_dark"]
+
+[node name="TerrainDuskCliff" instance=ExtResource("1_dark")]
+
+[node name="VisualPolygon2D" parent="StaticBody2D/Visual" index="2"]
+color = Color(0.4, 0.23, 0.32, 1)

@@ -1,0 +1,167 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://5das1ci2y2fy" path="res://GameLoop/GameLoop.tscn" id="1_loop"]
+[ext_resource type="PackedScene" path="res://GameLoop/TerrainManager/Terrains/DuskRock/terrain_dusk_rock.tscn" id="2_rock"]
+[ext_resource type="PackedScene" path="res://GameLoop/TerrainManager/Terrains/DuskRock/terrain_dusk_cliff.tscn" id="3_cliff"]
+[ext_resource type="PackedScene" path="res://GameLoop/Story/StoryTrigger.tscn" id="4_story"]
+[ext_resource type="PackedScene" path="res://GameLoop/Chapter/ChapterExit.tscn" id="5_exit"]
+[ext_resource type="Script" path="res://Scene/Chapters/Prologue/PrologueDirector.gd" id="6_director"]
+
+[sub_resource type="RectangleShape2D" id="Rect_Landing"]
+size = Vector2(1000, 320)
+
+[sub_resource type="Gradient" id="Gradient_window"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Tex_window"]
+gradient = SubResource("Gradient_window")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Prologue" instance=ExtResource("1_loop")]
+
+[node name="TerrainShader" parent="CanvasLayer" index="0"]
+offset_left = -102343.0
+offset_top = -88363.0
+offset_right = 104064.0
+offset_bottom = 70784.0
+mouse_filter = 2
+color = Color(0.22, 0.11, 0.15, 1)
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="Background" parent="." index="1"]
+color = Color(0.2, 0.14, 0.3, 1)
+
+[node name="PlayerManager" parent="." index="2"]
+position = Vector2(-30, -2430)
+
+[node name="Sky" type="Node2D" parent="Background"]
+
+[node name="Band0" type="Polygon2D" parent="Background/Sky"]
+color = Color(0.980, 0.740, 0.520, 1)
+polygon = PackedVector2Array(-3000, -4200, 4200, -4200, 4200, 1400, -3000, 1400)
+
+[node name="Band1" type="Polygon2D" parent="Background/Sky"]
+color = Color(0.960, 0.620, 0.450, 1)
+polygon = PackedVector2Array(-3000, -3000, 4200, -3000, 4200, 1400, -3000, 1400)
+
+[node name="Band2" type="Polygon2D" parent="Background/Sky"]
+color = Color(0.860, 0.480, 0.440, 1)
+polygon = PackedVector2Array(-3000, -2500, 4200, -2500, 4200, 1400, -3000, 1400)
+
+[node name="Band3" type="Polygon2D" parent="Background/Sky"]
+color = Color(0.660, 0.360, 0.440, 1)
+polygon = PackedVector2Array(-3000, -1900, 4200, -1900, 4200, 1400, -3000, 1400)
+
+[node name="Band4" type="Polygon2D" parent="Background/Sky"]
+color = Color(0.450, 0.270, 0.420, 1)
+polygon = PackedVector2Array(-3000, -1200, 4200, -1200, 4200, 1400, -3000, 1400)
+
+[node name="Band5" type="Polygon2D" parent="Background/Sky"]
+color = Color(0.280, 0.190, 0.360, 1)
+polygon = PackedVector2Array(-3000, -500, 4200, -500, 4200, 1400, -3000, 1400)
+
+[node name="FarCliffs" type="Node2D" parent="Background"]
+
+[node name="Layer0" type="Polygon2D" parent="Background/FarCliffs"]
+color = Color(0.800, 0.440, 0.400, 1)
+polygon = PackedVector2Array(-3000, 1400, -3000, -2150, -2790, -2150, -2790, -2185, -2580, -2185, -2580, -2220, -2440, -2220, -2440, -2090, -2300, -2090, -2300, -2150, -2020, -2150, -2020, -2220, -1740, -2220, -1740, -2185, -1600, -2185, -1600, -2220, -1390, -2220, -1390, -2120, -1250, -2120, -1250, -2185, -1110, -2185, -1110, -2090, -900, -2090, -900, -2220, -620, -2220, -620, -2220, -480, -2220, -480, -2090, -340, -2090, -340, -2090, -60, -2090, -60, -2120, 80, -2120, 80, -2185, 220, -2185, 220, -2090, 360, -2090, 360, -2150, 570, -2150, 570, -2185, 850, -2185, 850, -2220, 1130, -2220, 1130, -2150, 1410, -2150, 1410, -2185, 1550, -2185, 1550, -2090, 1830, -2090, 1830, -2185, 2040, -2185, 2040, -2220, 2320, -2220, 2320, -2220, 2600, -2220, 2600, -2220, 2880, -2220, 2880, -2185, 3090, -2185, 3090, -2090, 3300, -2090, 3300, -2150, 3510, -2150, 3510, -2090, 3720, -2090, 3720, -2150, 3930, -2150, 3930, -2185, 4070, -2185, 4070, -2185, 4200, -2185, 4200, -2090, 4200, 1400)
+
+[node name="Layer1" type="Polygon2D" parent="Background/FarCliffs"]
+color = Color(0.600, 0.320, 0.400, 1)
+polygon = PackedVector2Array(-3000, 1400, -3000, -1600, -2790, -1600, -2790, -1540, -2580, -1540, -2580, -1600, -2300, -1600, -2300, -1570, -2090, -1570, -2090, -1540, -1950, -1540, -1950, -1670, -1670, -1670, -1670, -1570, -1530, -1570, -1530, -1600, -1390, -1600, -1390, -1570, -1180, -1570, -1180, -1670, -900, -1670, -900, -1670, -620, -1670, -620, -1540, -410, -1540, -410, -1600, -130, -1600, -130, -1600, 150, -1600, 150, -1570, 430, -1570, 430, -1570, 570, -1570, 570, -1670, 780, -1670, 780, -1570, 1060, -1570, 1060, -1670, 1200, -1670, 1200, -1600, 1480, -1600, 1480, -1540, 1760, -1540, 1760, -1570, 1970, -1570, 1970, -1570, 2250, -1570, 2250, -1600, 2390, -1600, 2390, -1570, 2600, -1570, 2600, -1635, 2880, -1635, 2880, -1670, 3090, -1670, 3090, -1670, 3230, -1670, 3230, -1600, 3370, -1600, 3370, -1635, 3580, -1635, 3580, -1570, 3790, -1570, 3790, -1670, 3930, -1670, 3930, -1570, 4140, -1570, 4140, -1540, 4200, -1540, 4200, -1635, 4200, 1400)
+
+[node name="Layer2" type="Polygon2D" parent="Background/FarCliffs"]
+color = Color(0.420, 0.240, 0.380, 1)
+polygon = PackedVector2Array(-3000, 1400, -3000, -1000, -2790, -1000, -2790, -940, -2580, -940, -2580, -970, -2370, -970, -2370, -970, -2230, -970, -2230, -1035, -2090, -1035, -2090, -1035, -1950, -1035, -1950, -1035, -1670, -1035, -1670, -1035, -1530, -1035, -1530, -970, -1250, -970, -1250, -1035, -1040, -1035, -1040, -1000, -900, -1000, -900, -1035, -690, -1035, -690, -940, -480, -940, -480, -940, -200, -940, -200, -1000, -60, -1000, -60, -940, 220, -940, 220, -1070, 430, -1070, 430, -940, 640, -940, 640, -970, 850, -970, 850, -970, 990, -970, 990, -970, 1270, -970, 1270, -970, 1410, -970, 1410, -1035, 1550, -1035, 1550, -1035, 1760, -1035, 1760, -1035, 1900, -1035, 1900, -1000, 2180, -1000, 2180, -1070, 2320, -1070, 2320, -1070, 2600, -1070, 2600, -1035, 2880, -1035, 2880, -1070, 3090, -1070, 3090, -940, 3230, -940, 3230, -1070, 3370, -1070, 3370, -940, 3580, -940, 3580, -1035, 3860, -1035, 3860, -1000, 4070, -1000, 4070, -940, 4200, -940, 4200, -970, 4200, 1400)
+
+[node name="Layer3" type="Polygon2D" parent="Background/FarCliffs"]
+color = Color(0.270, 0.170, 0.330, 1)
+polygon = PackedVector2Array(-3000, 1400, -3000, -380, -2860, -380, -2860, -450, -2650, -450, -2650, -350, -2440, -350, -2440, -350, -2230, -350, -2230, -450, -2090, -450, -2090, -450, -1810, -450, -1810, -380, -1530, -380, -1530, -380, -1320, -380, -1320, -415, -1040, -415, -1040, -450, -900, -450, -900, -320, -690, -320, -690, -415, -410, -415, -410, -320, -270, -320, -270, -320, -60, -320, -60, -450, 220, -450, 220, -380, 500, -380, 500, -380, 640, -380, 640, -380, 780, -380, 780, -320, 1060, -320, 1060, -320, 1270, -320, 1270, -415, 1550, -415, 1550, -415, 1690, -415, 1690, -350, 1970, -350, 1970, -415, 2110, -415, 2110, -320, 2320, -320, 2320, -380, 2600, -380, 2600, -450, 2740, -450, 2740, -380, 2950, -380, 2950, -380, 3090, -380, 3090, -320, 3300, -320, 3300, -350, 3580, -350, 3580, -380, 3790, -380, 3790, -450, 3930, -450, 3930, -450, 4070, -450, 4070, -350, 4200, -350, 4200, -380, 4200, 1400)
+
+[node name="RimCliff" parent="TerrainManager" instance=ExtResource("3_cliff")]
+polygon = PackedVector2Array(-1600, -2400, -120, -2400, -120, -2372, -150, -2250, -175, -1700, -160, -1100, -190, -500, -200, 0, -200, 800, -1600, 800)
+
+[node name="RightCliff" parent="TerrainManager" instance=ExtResource("3_cliff")]
+polygon = PackedVector2Array(700, -2300, 2400, -2300, 2400, -560, 1150, -560, 950, -700, 820, -1200, 760, -1800)
+
+[node name="Floor" parent="TerrainManager" instance=ExtResource("2_rock")]
+polygon = PackedVector2Array(-200, 0, 1000, 0, 1000, -200, 2400, -200, 2400, 800, -200, 800)
+
+[node name="Ledge" parent="TerrainManager" instance=ExtResource("3_cliff")]
+polygon = PackedVector2Array(-120, -2400, 60, -2400, 40, -2382, -120, -2372)
+
+[node name="Home" type="Node2D" parent="."]
+position = Vector2(-700, -2400)
+
+[node name="Walls" type="Polygon2D" parent="Home"]
+color = Color(0.24, 0.13, 0.16, 1)
+polygon = PackedVector2Array(-60, 0, 60, 0, 60, -70, -60, -70)
+
+[node name="Roof" type="Polygon2D" parent="Home"]
+color = Color(0.2, 0.1, 0.13, 1)
+polygon = PackedVector2Array(-78, -68, 0, -125, 78, -68)
+
+[node name="Chimney" type="Polygon2D" parent="Home"]
+color = Color(0.2, 0.1, 0.13, 1)
+polygon = PackedVector2Array(28, -100, 44, -112, 44, -140, 28, -140)
+
+[node name="Window" type="Polygon2D" parent="Home"]
+color = Color(2.4, 1.4, 0.5, 1)
+polygon = PackedVector2Array(14, -50, 38, -50, 38, -26, 14, -26)
+
+[node name="WindowLight" type="PointLight2D" parent="Home"]
+position = Vector2(26, -38)
+color = Color(1, 0.65, 0.3, 1)
+energy = 0.8
+texture = SubResource("Tex_window")
+texture_scale = 1.6
+
+[node name="StoryRim" parent="." instance=ExtResource("4_story")]
+position = Vector2(-30, -2440)
+"文字" = "天快黑了。"
+
+[node name="StoryLanding" parent="." instance=ExtResource("4_story")]
+position = Vector2(300, -100)
+"文字" = "……掉下來了。家在好高好高的地方。"
+
+[node name="Shape" parent="StoryLanding" index="0"]
+shape = SubResource("Rect_Landing")
+
+[node name="HintLeft" parent="." instance=ExtResource("4_story")]
+position = Vector2(300, -100)
+"文字" = "推左搖桿，移動左手。"
+
+[node name="Shape" parent="HintLeft" index="0"]
+shape = SubResource("Rect_Landing")
+
+[node name="HintRight" parent="." instance=ExtResource("4_story")]
+position = Vector2(300, -100)
+"文字" = "推右搖桿，移動右手。"
+
+[node name="Shape" parent="HintRight" index="0"]
+shape = SubResource("Rect_Landing")
+
+[node name="HintGrab" parent="." instance=ExtResource("4_story")]
+position = Vector2(300, -100)
+"文字" = "按住扳機抓住地面，把身體拉過去。"
+
+[node name="Shape" parent="HintGrab" index="0"]
+shape = SubResource("Rect_Landing")
+
+[node name="HintWall" parent="." instance=ExtResource("4_story")]
+position = Vector2(880, -60)
+"文字" = "抓住岩壁，左右手輪流往上爬。"
+
+[node name="Exit" parent="." instance=ExtResource("5_exit")]
+position = Vector2(1500, -200)
+"下一章" = "res://Scene/Chapters/Chapter1/Chapter1.tscn"
+
+[node name="PrologueDirector" type="Node" parent="." node_paths=PackedStringArray("岩台")]
+script = ExtResource("6_director")
+"岩台" = NodePath("../TerrainManager/Ledge")
