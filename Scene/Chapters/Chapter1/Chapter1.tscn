@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://5das1ci2y2fy" path="res://GameLoop/GameLoop.tscn" id="1_loop"]
+[ext_resource type="PackedScene" path="res://Scene/Chapters/Chapter1/C1_01_Landing.tscn" id="2_landing"]
+[ext_resource type="PackedScene" path="res://Scene/Chapters/Chapter1/C1_02_LowWall.tscn" id="3_lowwall"]
+[ext_resource type="PackedScene" path="res://Scene/Chapters/Chapter1/C1_03_Shaft.tscn" id="4_shaft"]
+[ext_resource type="PackedScene" path="res://Scene/Chapters/Chapter1/C1_04_Exit.tscn" id="5_exit"]
+
+[node name="Chapter1" instance=ExtResource("1_loop")]
+
+[node name="TerrainShader" parent="CanvasLayer" index="0"]
+offset_left = -102343.0
+offset_top = -88363.0
+offset_right = 104064.0
+offset_bottom = 70784.0
+mouse_filter = 2
+color = Color(0.012, 0.022, 0.04, 1)
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="Background" parent="." index="1"]
+color = Color(0.22, 0.27, 0.38, 1)
+
+[node name="C1_01_Landing" parent="TerrainManager" instance=ExtResource("2_landing")]
+
+[node name="C1_02_LowWall" parent="TerrainManager" instance=ExtResource("3_lowwall")]
+position = Vector2(1000, 40)
+
+[node name="C1_03_Shaft" parent="TerrainManager" instance=ExtResource("4_shaft")]
+position = Vector2(1360, -160)
+
+[node name="C1_04_Exit" parent="TerrainManager" instance=ExtResource("5_exit")]
+position = Vector2(1800, -1290)
+
+[node name="Darkness" type="CanvasModulate" parent="."]
+color = Color(0.07, 0.07, 0.1, 1)

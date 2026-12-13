@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://GameLoop/TerrainManager/Terrains/CaveRock/terrain_cave_rock.tscn" id="1_rock"]
+[ext_resource type="Script" path="res://GameLoop/Items/ItemRespawnZone/ItemRespawnZone.gd" id="2_respawn"]
+
+[sub_resource type="RectangleShape2D" id="Rect_Abyss"]
+size = Vector2(200, 100)
+
+[node name="C2_03_Chasm" type="Node2D"]
+
+[node name="Swing" parent="." instance=ExtResource("1_rock")]
+polygon = PackedVector2Array(174, -264, 246, -264, 226, -70, 210, -50, 196, -70)
+
+[node name="Abyss" type="Area2D" parent="."]
+position = Vector2(290.0, 376.0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2_respawn")
+
+[node name="Shape" type="CollisionShape2D" parent="Abyss"]
+shape = SubResource("Rect_Abyss")
+
+[node name="RespawnPoint" type="Marker2D" parent="Abyss"]
+position = Vector2(-160.0, -390.0)

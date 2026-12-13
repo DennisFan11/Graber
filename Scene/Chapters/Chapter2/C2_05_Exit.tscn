@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+
+[node name="C2_05_Exit" type="Node2D"]
+
+[node name="ToChapter3" type="Label" parent="."]
+offset_left = 100
+offset_top = -300
+offset_right = 500
+offset_bottom = -260
+text = "第 2 章 完　↑ 第 3 章 光滑崖壁"

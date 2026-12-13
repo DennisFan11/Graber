@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://drtpdty0q0yxx" path="res://GameLoop/TerrainManager/Terrains/DarkRock/terrain_dark_rock.tscn" id="1_dark"]
+[ext_resource type="PackedScene" uid="uid://dx1m56xp06hwg" path="res://GameLoop/TerrainManager/Terrains/Rock/TerrainRock.tscn" id="2_rock"]
+
+[node name="C1_04_Exit" type="Node2D"]
+
+[node name="Ceiling" parent="." instance=ExtResource("1_dark")]
+position = Vector2(0, 0)
+polygon = PackedVector2Array(0, -410, 900, -410, 900, -210, 0, -210)
+
+[node name="Floor" parent="." instance=ExtResource("2_rock")]
+position = Vector2(0, 0)
+polygon = PackedVector2Array(0, 0, 900, 0, 900, 1790, 0, 1790)
+
+[node name="ToChapter2" type="Label" parent="."]
+offset_left = 500
+offset_top = -110
+offset_right = 900
+offset_bottom = -70
+text = "第 1 章 完　→ 第 2 章 晶石洞"

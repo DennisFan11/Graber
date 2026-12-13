@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://dx1m56xp06hwg" path="res://GameLoop/TerrainManager/Terrains/Rock/TerrainRock.tscn" id="1_rock"]
+
+[node name="TerrainCaveRock" instance=ExtResource("1_rock")]
+
+[node name="VisualPolygon2D" parent="StaticBody2D/Visual" index="1"]
+color = Color(0.64, 0.54, 0.9, 1)

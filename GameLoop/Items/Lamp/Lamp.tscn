@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://GameLoop/Items/Lamp/Lamp.gd" id="1_lamp"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lamp"]
+friction = 0.8
+bounce = 0.1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 7.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_grab"]
+radius = 14.0
+
+[sub_resource type="Gradient" id="Gradient_light"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.55, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_light"]
+gradient = SubResource("Gradient_light")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Lamp" type="RigidBody2D"]
+collision_layer = 2
+mass = 0.5
+physics_material_override = SubResource("PhysicsMaterial_lamp")
+continuous_cd = 1
+linear_damp = 0.3
+angular_damp = 2.0
+script = ExtResource("1_lamp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="GrabArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrabArea"]
+shape = SubResource("CircleShape2D_grab")
+
+[node name="Handle" type="Line2D" parent="."]
+points = PackedVector2Array(-5, -7, -5, -12, 5, -12, 5, -7)
+width = 2.0
+default_color = Color(0.16, 0.18, 0.24, 1)
+
+[node name="Frame" type="Polygon2D" parent="."]
+color = Color(0.16, 0.18, 0.24, 1)
+polygon = PackedVector2Array(-6, -7, 6, -7, 8, 6, -8, 6)
+
+[node name="Core" type="Polygon2D" parent="."]
+color = Color(2.6, 1.5, 0.55, 1)
+polygon = PackedVector2Array(-3.5, -4, 3.5, -4, 4.5, 3, -4.5, 3)
+
+[node name="Light" type="PointLight2D" parent="."]
+unique_name_in_owner = true
+color = Color(1, 0.66, 0.32, 1)
+energy = 1.8
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_light")
+texture_scale = 2.03125

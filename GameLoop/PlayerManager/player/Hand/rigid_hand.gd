@@ -1,7 +1,7 @@
 class_name RigidHand
 extends RigidBody2D
 
-enum GRAB_TYPE {IDLE, AIR_GRAB, WALL_GRAB}
+enum GRAB_TYPE {IDLE, AIR_GRAB, WALL_GRAB, HOLD}
 
 @export var 柔性抓取反向力道: float = 1400.0
 
@@ -19,7 +19,7 @@ var grab_type: GRAB_TYPE = GRAB_TYPE.IDLE:
 		match value:
 			GRAB_TYPE.IDLE:
 				%Hand.visible = true
-			GRAB_TYPE.AIR_GRAB:
+			GRAB_TYPE.AIR_GRAB, GRAB_TYPE.HOLD:
 				%AirGrab.visible = true
 			GRAB_TYPE.WALL_GRAB:
 				%HandClose.visible = true

@@ -1,0 +1,119 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://GameLoop/Items/LightCrystal/LightCrystal.tscn" id="1_crystal"]
+
+[node name="C2_02_Chimney" type="Node2D"]
+
+[node name="Step1" parent="." instance=ExtResource("1_crystal")]
+position = Vector2(190, 605)
+rotation = 3.141592653589793
+"長度" = 38.0
+"感應半徑" = 120.0
+
+[node name="Step2" parent="." instance=ExtResource("1_crystal")]
+position = Vector2(90, 569)
+rotation = 0.0
+"長度" = 42.0
+"感應半徑" = 120.0
+
+[node name="Step3" parent="." instance=ExtResource("1_crystal")]
+position = Vector2(190, 531)
+rotation = 3.141592653589793
+"長度" = 36.0
+"感應半徑" = 120.0
+
+[node name="Step4" parent="." instance=ExtResource("1_crystal")]
+position = Vector2(90, 499)
+rotation = 0.0
+"長度" = 40.0
+"感應半徑" = 120.0
+
+[node name="Step5" parent="." instance=ExtResource("1_crystal")]
+position = Vector2(190, 457)
+rotation = 3.141592653589793
+"長度" = 44.0
+"感應半徑" = 120.0
+
+[node name="Step6" parent="." instance=ExtResource("1_crystal")]
+position = Vector2(90, 419)
+rotation = 0.0
+"長度" = 38.0
+"感應半徑" = 120.0
+
+[node name="Step7" parent="." instance=ExtResource("1_crystal")]
+position = Vector2(190, 379)
+rotation = 3.141592653589793
+"長度" = 38.0
+"感應半徑" = 120.0
+
+[node name="Step8" parent="." instance=ExtResource("1_crystal")]
+position = Vector2(90, 343)
+rotation = 0.0
+"長度" = 42.0
+"感應半徑" = 120.0
+
+[node name="Step9" parent="." instance=ExtResource("1_crystal")]
+position = Vector2(190, 305)
+rotation = 3.141592653589793
+"長度" = 36.0
+"感應半徑" = 120.0
+
+[node name="Step10" parent="." instance=ExtResource("1_crystal")]
+position = Vector2(90, 273)
+rotation = 0.0
+"長度" = 40.0
+"感應半徑" = 120.0
+
+[node name="Step11" parent="." instance=ExtResource("1_crystal")]
+position = Vector2(190, 231)
+rotation = 3.141592653589793
+"長度" = 44.0
+"感應半徑" = 120.0
+
+[node name="Step12" parent="." instance=ExtResource("1_crystal")]
+position = Vector2(90, 193)
+rotation = 0.0
+"長度" = 38.0
+"感應半徑" = 120.0
+
+[node name="Step13" parent="." instance=ExtResource("1_crystal")]
+position = Vector2(190, 153)
+rotation = 3.141592653589793
+"長度" = 38.0
+"感應半徑" = 120.0
+
+[node name="Step14" parent="." instance=ExtResource("1_crystal")]
+position = Vector2(90, 117)
+rotation = 0.0
+"長度" = 42.0
+"感應半徑" = 120.0
+
+[node name="Step15" parent="." instance=ExtResource("1_crystal")]
+position = Vector2(190, 79)
+rotation = 3.141592653589793
+"長度" = 36.0
+"感應半徑" = 120.0
+
+[node name="Step16" parent="." instance=ExtResource("1_crystal")]
+position = Vector2(90, 47)
+rotation = 0.0
+"長度" = 40.0
+"感應半徑" = 120.0
+
+[node name="Step17" parent="." instance=ExtResource("1_crystal")]
+position = Vector2(190, 5)
+rotation = 3.141592653589793
+"長度" = 44.0
+"感應半徑" = 120.0
+
+[node name="Step18" parent="." instance=ExtResource("1_crystal")]
+position = Vector2(90, -33)
+rotation = 0.0
+"長度" = 38.0
+"感應半徑" = 120.0
+
+[node name="Step19" parent="." instance=ExtResource("1_crystal")]
+position = Vector2(190, -73)
+rotation = 3.141592653589793
+"長度" = 44.0
+"感應半徑" = 120.0

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://_Test/chapter1_route_test.gd" id="1"]
+
+[node name="Chapter1RouteTest" type="Node2D"]
+script = ExtResource("1")

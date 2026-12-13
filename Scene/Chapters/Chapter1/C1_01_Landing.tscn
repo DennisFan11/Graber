@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://drtpdty0q0yxx" path="res://GameLoop/TerrainManager/Terrains/DarkRock/terrain_dark_rock.tscn" id="1_dark"]
+[ext_resource type="PackedScene" uid="uid://dx1m56xp06hwg" path="res://GameLoop/TerrainManager/Terrains/Rock/TerrainRock.tscn" id="2_rock"]
+[ext_resource type="PackedScene" path="res://GameLoop/Items/Lamp/Lamp.tscn" id="3_lamp"]
+
+[node name="C1_01_Landing" type="Node2D"]
+
+[node name="CaveShell" parent="." instance=ExtResource("1_dark")]
+position = Vector2(0, 0)
+polygon = PackedVector2Array(-300, -1700, 1000, -1700, 1000, -420, -200, -420, -200, 40, -300, 40)
+
+[node name="Stalactite" parent="." instance=ExtResource("1_dark")]
+position = Vector2(0, 0)
+polygon = PackedVector2Array(520, -420, 600, -420, 575, -330, 555, -300)
+
+[node name="Stalactite2" parent="." instance=ExtResource("1_dark")]
+position = Vector2(0, 0)
+polygon = PackedVector2Array(760, -420, 820, -420, 800, -360)
+
+[node name="Floor" parent="." instance=ExtResource("2_rock")]
+position = Vector2(0, 0)
+polygon = PackedVector2Array(-300, 40, 400, 40, 450, 70, 590, 70, 640, 40, 1000, 40, 1000, 500, -300, 500)
+
+[node name="DarkRiver" type="Polygon2D" parent="."]
+color = Color(0.06, 0.34, 0.4, 0.85)
+polygon = PackedVector2Array(420, 52, 620, 52, 590, 70, 450, 70)
+
+[node name="Lamp" parent="." instance=ExtResource("3_lamp")]
+position = Vector2(180, 30)

@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://5das1ci2y2fy" path="res://GameLoop/GameLoop.tscn" id="1_loop"]
+[ext_resource type="PackedScene" path="res://Scene/Chapters/Chapter2/C2_01_Entrance.tscn" id="2_entrance"]
+[ext_resource type="PackedScene" path="res://Scene/Chapters/Chapter2/C2_02_Chimney.tscn" id="3_chimney"]
+[ext_resource type="PackedScene" path="res://Scene/Chapters/Chapter2/C2_03_Chasm.tscn" id="4_chasm"]
+[ext_resource type="PackedScene" path="res://Scene/Chapters/Chapter2/C2_04_Rail.tscn" id="5_rail"]
+[ext_resource type="PackedScene" path="res://Scene/Chapters/Chapter2/C2_05_Exit.tscn" id="6_exit"]
+[ext_resource type="PackedScene" path="res://Scene/Chapters/Chapter2/C2_Backdrop.tscn" id="7_backdrop"]
+[ext_resource type="PackedScene" path="res://Scene/Chapters/Chapter2/C2_00_Shell.tscn" id="8_shell"]
+[ext_resource type="PackedScene" path="res://Scene/Chapters/Chapter2/C2_Foreground.tscn" id="9_fg"]
+
+[node name="Chapter2" instance=ExtResource("1_loop")]
+
+[node name="TerrainShader" parent="CanvasLayer" index="0"]
+offset_left = -102343.0
+offset_top = -88363.0
+offset_right = 104064.0
+offset_bottom = 70784.0
+mouse_filter = 2
+color = Color(0.075, 0.06, 0.14, 1)
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="Background" parent="." index="1"]
+color = Color(0.2, 0.17, 0.33, 1)
+
+[node name="C2_Backdrop" parent="Background" instance=ExtResource("7_backdrop")]
+
+[node name="C2_00_Shell" parent="TerrainManager" instance=ExtResource("8_shell")]
+
+[node name="C2_01_Entrance" parent="TerrainManager" instance=ExtResource("2_entrance")]
+
+[node name="C2_02_Chimney" parent="TerrainManager" instance=ExtResource("3_chimney")]
+position = Vector2(380, -600)
+
+[node name="C2_03_Chasm" parent="TerrainManager" instance=ExtResource("4_chasm")]
+position = Vector2(570, -678)
+
+[node name="C2_04_Rail" parent="TerrainManager" instance=ExtResource("5_rail")]
+position = Vector2(960, -492)
+
+[node name="C2_05_Exit" parent="TerrainManager" instance=ExtResource("6_exit")]
+position = Vector2(1840, -732)
+
+[node name="Darkness" type="CanvasModulate" parent="."]
+color = Color(0.45, 0.4, 0.6, 1)
+
+[node name="C2_Foreground" parent="." instance=ExtResource("9_fg")]

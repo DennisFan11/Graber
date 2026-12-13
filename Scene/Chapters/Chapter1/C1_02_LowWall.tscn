@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://drtpdty0q0yxx" path="res://GameLoop/TerrainManager/Terrains/DarkRock/terrain_dark_rock.tscn" id="1_dark"]
+[ext_resource type="PackedScene" uid="uid://dx1m56xp06hwg" path="res://GameLoop/TerrainManager/Terrains/Rock/TerrainRock.tscn" id="2_rock"]
+
+[node name="C1_02_LowWall" type="Node2D"]
+
+[node name="Ceiling" parent="." instance=ExtResource("1_dark")]
+position = Vector2(0, 0)
+polygon = PackedVector2Array(0, -740, 300, -740, 300, -460, 0, -460)
+
+[node name="Stairs" parent="." instance=ExtResource("2_rock")]
+position = Vector2(0, 0)
+polygon = PackedVector2Array(0, 460, 0, -40, 90, -40, 90, -80, 180, -80, 180, -120, 270, -120, 270, -160, 360, -160, 360, 460)

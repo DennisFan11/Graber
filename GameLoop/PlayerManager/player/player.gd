@@ -44,6 +44,12 @@ var _smooth_offsets: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO]
 
 # Grab state
 var _grab_joints: Array[DistanceJoint2D] = [null, null]
+# 抓住的固定點或機關（放開時通知它）
+var _grab_targets: Array[Node] = [null, null]
+# 拿在手上的物件
+var _held_items: Array[HeldItem] = [null, null]
+# 手原本的重力倍率，放開牆時還原
+var _hand_gravity_scales: Array[float] = [0.0, 0.0]
 
 
 func _ready() -> void:
@@ -55,6 +61,7 @@ func _ready() -> void:
 		var hand = _hands[i]
 		hand.can_sleep = false
 		_smooth_offsets[i] = hand.global_position - _body.global_position
+		_hand_gravity_scales[i] = hand.gravity_scale
 
 
 func get_hp_component() -> HpComponent:
@@ -63,6 +70,14 @@ func get_hp_component() -> HpComponent:
 
 func get_body() -> RigidBody2D:
 	return _body
+
+
+func get_hand(i: int) -> RigidHand:
+	return _hands[i]
+
+
+func get_held_item(i: int) -> HeldItem:
+	return _held_items[i]
 
 
 func _physics_process(delta: float) -> void:
@@ -139,39 +154,76 @@ func _update_target(i: int, hand: RigidHand, input_vec: Vector2, delta: float) -
 	)
 
 
+# 統一抓取規則：扳機按下時，依手碰到的東西決定行為（優先順序見 Grabbable.PRIORITY）。
+# 手上拿著物件時，那隻手不能再抓別的東西，自然變成單手爬。
 func _update_grab_state(i: int, hand: RigidHand) -> void:
+	# 抓住的握點消失了（例如光感晶石縮回），手被迫放開
+	if _is_grabbing(i) and not _grab_target_still_grabbable(i):
+		_stop_wall_grab(i, hand)
+
 	if Input.is_action_pressed(GRAB_ACTIONS[i]):
-		if not _is_grabbing(i) and _is_touching_grab_surface(hand):
-			_start_wall_grab(i, hand)
-		elif not _is_grabbing(i):
+		if _is_grabbing(i) or _is_holding(i):
+			return
+
+		var target := Grabbable.pick(hand.get_grab_surfaces())
+		if target == null:
 			hand.grab_type = RigidHand.GRAB_TYPE.AIR_GRAB
+		elif Grabbable.kind_of(target) == Grabbable.Kind.ITEM:
+			_start_hold(i, hand, target as HeldItem)
+		else:
+			_start_wall_grab(i, hand, target)
 		return
 
-	if _is_grabbing(i):
+	if _is_holding(i):
+		_stop_hold(i, hand)
+	elif _is_grabbing(i):
 		_stop_wall_grab(i, hand)
 	else:
 		hand.grab_type = RigidHand.GRAB_TYPE.IDLE
 
 
-func _start_wall_grab(i: int, hand: RigidHand) -> void:
+func _start_wall_grab(i: int, hand: RigidHand, target: Node) -> void:
 	hand.linear_velocity = Vector2.ZERO
 	hand.angular_velocity = 0.0
 	hand.lock_rotation = true
 	hand.gravity_scale = 0.0
 
 	_grab_joints[i] = _create_grab_joint(i, hand)
+	_grab_targets[i] = target
 	hand.grab_type = RigidHand.GRAB_TYPE.WALL_GRAB
 	hand.align_texture_to_contact_normal()
 	_start_wall_grab_vibration(i)
+	if target.has_method(&"on_grabbed"):
+		target.on_grabbed(hand)
 
 
 func _stop_wall_grab(i: int, hand: RigidHand) -> void:
 	_remove_grab_joint(i)
 
 	hand.lock_rotation = false
-	hand.gravity_scale = 1.0
+	hand.gravity_scale = _hand_gravity_scales[i]
 	hand.linear_velocity = _body.linear_velocity
 	hand.grab_type = RigidHand.GRAB_TYPE.IDLE
+
+	var target := _grab_targets[i]
+	_grab_targets[i] = null
+	if is_instance_valid(target) and target.has_method(&"on_released"):
+		target.on_released(hand)
+
+
+func _start_hold(i: int, hand: RigidHand, item: HeldItem) -> void:
+	_held_items[i] = item
+	item.on_grabbed(hand)
+	hand.grab_type = RigidHand.GRAB_TYPE.HOLD
+	_start_wall_grab_vibration(i)
+
+
+func _stop_hold(i: int, hand: RigidHand) -> void:
+	var item := _held_items[i]
+	_held_items[i] = null
+	hand.grab_type = RigidHand.GRAB_TYPE.IDLE
+	if is_instance_valid(item):
+		item.on_released(hand)
 
 
 func _create_grab_joint(i: int, hand: RigidHand) -> DistanceJoint2D:
@@ -203,6 +255,17 @@ func _is_grabbing(i: int) -> bool:
 	return is_instance_valid(_grab_joints[i])
 
 
+func _grab_target_still_grabbable(i: int) -> bool:
+	var target := _grab_targets[i]
+	if not is_instance_valid(target) or not target.has_method(&"can_grab"):
+		return true
+	return target.can_grab()
+
+
+func _is_holding(i: int) -> bool:
+	return _held_items[i] != null
+
+
 func _start_wall_grab_vibration(hand_index: int) -> void:
 	if wall_grab_vibration_strength <= 0.0 or wall_grab_vibration_duration <= 0.0:
 		return
@@ -219,13 +282,6 @@ func _start_wall_grab_vibration(hand_index: int) -> void:
 			wall_grab_vibration_duration
 		)
 	SteamInputBridge.vibrate(weak_strength, strong_strength, wall_grab_vibration_duration)
-
-
-func _is_touching_grab_surface(hand: RigidHand) -> bool:
-	for surface in hand.get_grab_surfaces():
-		if surface.has_method(&"can_grab") and surface.can_grab():
-			return true
-	return false
 
 
 func _move_hand(

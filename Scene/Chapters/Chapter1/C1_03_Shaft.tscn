@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://drtpdty0q0yxx" path="res://GameLoop/TerrainManager/Terrains/DarkRock/terrain_dark_rock.tscn" id="1_dark"]
+[ext_resource type="PackedScene" uid="uid://dx1m56xp06hwg" path="res://GameLoop/TerrainManager/Terrains/Rock/TerrainRock.tscn" id="2_rock"]
+[ext_resource type="PackedScene" path="res://GameLoop/Items/ItemHook/ItemHook.tscn" id="3_hook"]
+
+[node name="C1_03_Shaft" type="Node2D"]
+
+[node name="ShaftWall" parent="." instance=ExtResource("1_dark")]
+position = Vector2(0, 0)
+polygon = PackedVector2Array(-360, -1540, 440, -1540, 440, -1340, 200, -1190, 60, -140, -60, -140, -60, -540, -360, -540)
+
+[node name="Faces" parent="." instance=ExtResource("2_rock")]
+position = Vector2(0, 0)
+polygon = PackedVector2Array(0, 660, 0, 40, 0, 0, 240, 0, 240, -100, 290, -100, 290, -430, 340, -430, 340, -760, 390, -760, 390, -1090, 440, -1090, 440, 660)
+
+[node name="Hook1" parent="." instance=ExtResource("3_hook")]
+position = Vector2(210, -50)
+
+[node name="Hook2" parent="." instance=ExtResource("3_hook")]
+position = Vector2(260, -150)
+
+[node name="Hook3" parent="." instance=ExtResource("3_hook")]
+position = Vector2(260, -270)
+
+[node name="Hook4" parent="." instance=ExtResource("3_hook")]
+position = Vector2(260, -390)
+
+[node name="Hook5" parent="." instance=ExtResource("3_hook")]
+position = Vector2(310, -480)
+
+[node name="Hook6" parent="." instance=ExtResource("3_hook")]
+position = Vector2(310, -600)
+
+[node name="Hook7" parent="." instance=ExtResource("3_hook")]
+position = Vector2(310, -720)
+
+[node name="Hook8" parent="." instance=ExtResource("3_hook")]
+position = Vector2(360, -810)
+
+[node name="Hook9" parent="." instance=ExtResource("3_hook")]
+position = Vector2(360, -930)
+
+[node name="Hook10" parent="." instance=ExtResource("3_hook")]
+position = Vector2(360, -1050)
+
+[node name="Hook11" parent="." instance=ExtResource("3_hook")]
+position = Vector2(410, -1120)

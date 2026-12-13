@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://GameLoop/Items/Lamp/Lamp.tscn" id="1_lamp"]
+
+[node name="C2_01_Entrance" type="Node2D"]
+
+[node name="Lamp" parent="." instance=ExtResource("1_lamp")]
+position = Vector2(120, 30)

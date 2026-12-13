@@ -28,5 +28,11 @@ func sync_polygon():
 	var main = self.polygon
 	%CollidePolygon2D.polygon = main
 	%VisualPolygon2D.polygon = main
-	%LightOccluder2D.occluder.polygon = main
+	var occluder: OccluderPolygon2D = %LightOccluder2D.occluder
+	occluder.polygon = main
+	# 只讓背對光源的邊投影：地形朝向燈的那一面會被照亮，陰影落在地形後方
+	occluder.cull_mode = (
+		OccluderPolygon2D.CULL_CLOCKWISE if Geometry2D.is_polygon_clockwise(main)
+		else OccluderPolygon2D.CULL_COUNTER_CLOCKWISE
+	)
 	%VisualPolyLine.points = main
