@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://dddarmcyhm6i7" path="res://GameLoop/PlayerManager/PlayerManager.tscn" id="2_rr7t6"]
 [ext_resource type="Texture2D" uid="uid://bet51fa6guqif" path="res://icon.svg" id="3_af654"]
 [ext_resource type="Script" uid="uid://c73cjuix6b2ot" path="res://_Libs/debug_draw.gd" id="4_2sn7p"]
+[ext_resource type="Script" path="res://GameLoop/Checkpoint/CheckpointManager.gd" id="5_checkpoint"]
+[ext_resource type="PackedScene" path="res://GameLoop/Story/StoryText.tscn" id="6_story_text"]
 
 [sub_resource type="Shader" id="Shader_2sn7p"]
 code = "shader_type canvas_item;
@@ -85,6 +87,11 @@ color = Color(0.0121873375, 0.10272046, 0.19716209, 1)
 polygon = PackedVector2Array(-60640, -47580, 67488, -52444, 67616, 29604, -56032, 25124)
 
 [node name="PlayerManager" parent="." unique_id=1325859206 instance=ExtResource("2_rr7t6")]
+
+[node name="CheckpointManager" type="Node" parent="."]
+script = ExtResource("5_checkpoint")
+
+[node name="StoryText" parent="." instance=ExtResource("6_story_text")]
 
 [node name="TerrainManager" parent="." unique_id=1889502423 instance=ExtResource("1_3fct8")]
 

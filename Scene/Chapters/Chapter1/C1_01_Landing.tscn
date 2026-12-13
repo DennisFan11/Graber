@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://drtpdty0q0yxx" path="res://GameLoop/TerrainManager/Terrains/DarkRock/terrain_dark_rock.tscn" id="1_dark"]
 [ext_resource type="PackedScene" uid="uid://dx1m56xp06hwg" path="res://GameLoop/TerrainManager/Terrains/Rock/TerrainRock.tscn" id="2_rock"]
 [ext_resource type="PackedScene" path="res://GameLoop/Items/Lamp/Lamp.tscn" id="3_lamp"]
+[ext_resource type="PackedScene" path="res://GameLoop/Story/StoryTrigger.tscn" id="4_story"]
 
 [node name="C1_01_Landing" type="Node2D"]
 
@@ -28,3 +29,12 @@ polygon = PackedVector2Array(420, 52, 620, 52, 590, 70, 450, 70)
 
 [node name="Lamp" parent="." instance=ExtResource("3_lamp")]
 position = Vector2(180, 30)
+
+[node name="StoryLanding" parent="." instance=ExtResource("4_story")]
+position = Vector2(0, -60)
+"文字" = "好黑。往上看，只剩一條細細的天光。"
+
+[node name="StoryLamp" parent="." node_paths=PackedStringArray("記憶物件") instance=ExtResource("4_story")]
+position = Vector2(180, -40)
+"文字" = "燈還亮著。只要它亮著，就還能往上。"
+"記憶物件" = NodePath("../Lamp")

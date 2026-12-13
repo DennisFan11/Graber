@@ -4,6 +4,9 @@ extends RigidBody2D
 ## 拿著時接在手上一起移動；放開扳機就帶著手的速度掉落（可以丟出去）；
 ## 在掛鉤附近放開會掛上去。掛著或躺在地上都可以再拿起來。
 
+## 被手抓起來時（記憶物件的劇情觸發用）
+signal grabbed(hand: RigidHand)
+
 @export var 握持偏移: Vector2 = Vector2(0, 10)
 ## 拿著時物件的重量往下拉那隻手。身體只在手抓住固定點時才受手臂影響，
 ## 所以這裡只影響手，不會把身體往下拉（「重物要不要拉動身體」還沒決定）。
@@ -41,6 +44,7 @@ func on_grabbed(hand: RigidHand) -> void:
 	_leave_hook()
 	_hand = hand
 	_set_carried(true)
+	grabbed.emit(hand)
 
 
 func on_released(hand: RigidHand) -> void:

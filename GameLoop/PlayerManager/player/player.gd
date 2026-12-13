@@ -80,6 +80,25 @@ func get_held_item(i: int) -> HeldItem:
 	return _held_items[i]
 
 
+func get_camera() -> Camera2D:
+	return $RigidBody/Camera2D
+
+
+## 把整個角色（身體和兩隻手）搬到 body_position，速度歸零。
+## 抓著的牆會放開；拿在手上的物件跟著手走，所以會一起過去。
+func teleport(body_position: Vector2) -> void:
+	for i in _hands.size():
+		if _is_grabbing(i):
+			_stop_wall_grab(i, _hands[i])
+
+	var offset := body_position - _body.global_position
+	for rb: RigidBody2D in [_body, _hands[0], _hands[1]]:
+		rb.global_position += offset
+		rb.linear_velocity = Vector2.ZERO
+		rb.angular_velocity = 0.0
+	_body.rotation = 0.0
+
+
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
